@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import torch
 import torch.nn.functional as F
-import torchaudio
 
+from slip_audio.audio import load_audio, save_audio
 from slip_audio.data.manifest import AudioItem, write_manifest
 from slip_audio.pipeline import SlipEvaluator
 from slip_audio.types import AudioBatch, LatentBatch, VAEInfo
@@ -49,7 +49,7 @@ class ToyFeatureExtractor:
     def extract(self, paths: list[Path], *, batch_size: int = 8) -> np.ndarray:
         rows = []
         for path in paths:
-            waveform, _ = torchaudio.load(path)
+            waveform, _ = load_audio(path, 16000)
             rows.append(
                 [
                     float(waveform.mean()),
@@ -68,7 +68,7 @@ def test_pipeline_runs_and_resumes_without_loading_hubert(tmp_path: Path) -> Non
     for index in range(4):
         waveform = (0.1 + index * 0.02) * torch.sin(base * (index + 1) * 12.0).unsqueeze(0)
         path = audio_dir / f"item{index}.wav"
-        torchaudio.save(path, waveform, 16000)
+        save_audio(path, waveform, 16000)
         items.append(AudioItem(id=f"item{index}", audio_path=path, split="test"))
     manifest = write_manifest(items, tmp_path / "manifest.jsonl")
     output = tmp_path / "run"

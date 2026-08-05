@@ -2,13 +2,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import soundfile as sf
 import torch
 import torchaudio
 
 
 def load_audio(path: str | Path, sample_rate: int) -> tuple[torch.Tensor, int]:
-    waveform, source_rate = torchaudio.load(str(Path(path).expanduser()))
-    waveform = waveform.to(torch.float32)
+    samples, source_rate = sf.read(str(Path(path).expanduser()), dtype="float32", always_2d=True)
+    waveform = torch.from_numpy(samples.T.copy())
     if waveform.shape[0] > 1:
         waveform = waveform.mean(dim=0, keepdim=True)
     if int(source_rate) != int(sample_rate):
@@ -26,7 +27,7 @@ def save_audio(path: str | Path, waveform: torch.Tensor, sample_rate: int) -> No
         values = values.unsqueeze(0)
     if values.ndim != 2:
         raise ValueError(f"Waveform must have shape [C, T], got {tuple(values.shape)}.")
-    torchaudio.save(str(target), values.clamp(-1.0, 1.0), int(sample_rate))
+    sf.write(str(target), values.clamp(-1.0, 1.0).transpose(0, 1).numpy(), int(sample_rate))
 
 
 def pad_waveforms(waveforms: list[torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor]:

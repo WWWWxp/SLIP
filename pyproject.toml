@@ -12,6 +12,7 @@ dependencies = [
   "numpy>=1.23",
   "PyYAML>=6.0",
   "scipy>=1.10",
+  "soundfile>=0.12",
   "torch>=2.1",
   "torchaudio>=2.1",
   "tqdm>=4.65",
@@ -22,7 +23,6 @@ dependencies = [
 datasets = [
   "huggingface-hub>=0.23",
   "pyarrow>=14.0",
-  "soundfile>=0.12",
 ]
 dev = [
   "pytest>=8.0",
