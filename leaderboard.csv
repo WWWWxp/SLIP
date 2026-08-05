@@ -1,6 +1,7 @@
 model_id,model,reference_url,frame_rate_hz,latent_dim,seedtts_eval_items,seedtts_eval_slip,librispeech_pc_items,librispeech_pc_slip
-dac,DAC,https://github.com/descriptinc/descript-audio-codec,25,128,3108,0.9568709904537772,1127,1.0049496753892913
+dac,DAC,https://github.com/facebookresearch/dacvae/tree/main/dacvae,25,128,3108,0.9568709904537772,1127,1.0049496753892913
 longcat_vae,LongCat Wav-VAE,https://github.com/meituan-longcat/LongCat-AudioDiT,12,64,3108,0.8613102635488661,1127,1.0145516145772573
+mel_vae,Mel-VAE,,43,40,3108,0.35540812756980156,1127,0.3372052245036889
 mingtok,MingTok-Audio,https://github.com/inclusionAI/Ming-UniAudio,50,64,3108,0.575821561049603,1127,0.5641497170297263
 semantic_vae,Semantic-VAE (1000k),https://github.com/ZhikangNiu/Semantic-VAE,40,64,3108,0.2231031494615381,1127,0.19108301530087118
 semantic_vae_600k,Semantic-VAE (600k),https://github.com/ZhikangNiu/Semantic-VAE,40,64,3108,0.22469498194018672,1127,0.1926484303807255
@@ -8,3 +9,4 @@ semantic_vae_acoustic_dim16,Semantic-VAE (dim 16),https://github.com/ZhikangNiu/
 semantic_vae_acoustic_dim64,Semantic-VAE (dim 64),https://github.com/ZhikangNiu/Semantic-VAE,40,64,3108,0.6803207543198304,1127,0.7221938199771134
 stable_audio_open_1_0_vae,Stable Audio Open VAE,https://github.com/Stability-AI/stable-audio-tools,21,64,3108,0.7795683069139887,1127,0.9136771764114867
 voxcpm_vae,VoxCPM AudioVAE,https://github.com/OpenBMB/VoxCPM,25,64,3108,0.7022813864479693,1127,0.9020354659108978
+wave_vae0126,Wave-VAE,,21,64,3108,0.5762162350338615,1127,0.628148592264559

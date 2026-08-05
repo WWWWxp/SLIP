@@ -12,7 +12,7 @@ rate of the encoder.
 
 | VAE | Frame rate (Hz) | Latent dim | SeedTTS-Eval | LibriSpeech-PC |
 | --- | ---: | ---: | ---: | ---: |
-| [DAC](https://github.com/descriptinc/descript-audio-codec) | 25 | 128 | 0.9569 | 1.0049 |
+| [DAC](https://github.com/facebookresearch/dacvae/tree/main/dacvae) | 25 | 128 | 0.9569 | 1.0049 |
 | [LongCat Wav-VAE](https://github.com/meituan-longcat/LongCat-AudioDiT) | 12 | 64 | 0.8613 | 1.0146 |
 | [MingTok-Audio](https://github.com/inclusionAI/Ming-UniAudio) | 50 | 64 | 0.5758 | 0.5641 |
 | [Semantic-VAE (1000k)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.2231 | 0.1911 |
