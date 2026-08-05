@@ -14,7 +14,6 @@ rate of the encoder.
 | --- | ---: | ---: | ---: | ---: |
 | [DAC](https://github.com/facebookresearch/dacvae/tree/main/dacvae) | 25 | 128 | 0.9569 | 1.0049 |
 | [LongCat Wav-VAE](https://github.com/meituan-longcat/LongCat-AudioDiT) | 12 | 64 | 0.8613 | 1.0146 |
-| Mel-VAE | 43 | 40 | 0.3554 | 0.3372 |
 | [MingTok-Audio](https://github.com/inclusionAI/Ming-UniAudio) | 50 | 64 | 0.5758 | 0.5641 |
 | [Semantic-VAE (1000k)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.2231 | 0.1911 |
 | [Semantic-VAE (600k)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.2247 | 0.1926 |
@@ -22,7 +21,6 @@ rate of the encoder.
 | [Semantic-VAE (dim 64)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.6803 | 0.7222 |
 | [Stable Audio Open VAE](https://github.com/Stability-AI/stable-audio-tools) | 21 | 64 | 0.7796 | 0.9137 |
 | [VoxCPM AudioVAE](https://github.com/OpenBMB/VoxCPM) | 25 | 64 | 0.7023 | 0.9020 |
-| Wave-VAE | 21 | 64 | 0.5762 | 0.6281 |
 
 SeedTTS-Eval contains 3,108 evaluated utterances and LibriSpeech-PC contains 1,127. Exact values and source links are
 available in [`leaderboard.csv`](leaderboard.csv).
