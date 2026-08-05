@@ -37,7 +37,7 @@ def _write_json(path: Path, payload: dict[str, Any]) -> None:
 def _read_json(path: Path) -> dict[str, Any]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
-        raise ValueError(f"Expected JSON object: {path}")
+        raise TypeError(f"Expected JSON object: {path}")
     return payload
 
 

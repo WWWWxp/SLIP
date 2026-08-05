@@ -8,7 +8,7 @@ import torch.nn.functional as F
 
 
 def _item_seed(base_seed: int, split: str, item_id: str) -> int:
-    digest = hashlib.sha256(f"{split}\0{item_id}".encode("utf-8")).digest()
+    digest = hashlib.sha256(f"{split}\0{item_id}".encode()).digest()
     return (int(base_seed) + int.from_bytes(digest[:8], "big")) % (2**63 - 1)
 
 

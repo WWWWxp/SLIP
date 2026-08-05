@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from slip_audio.data.manifest import load_manifest
-from slip_audio.data.registry import _RowRef, _Target, _normalize_transcript, _resolve_targets, prepare_seedtts
+from slip_audio.data.registry import _normalize_transcript, _resolve_targets, _RowRef, _Target, prepare_seedtts
 
 
 def test_normalize_transcript_matches_f5_punctuation_and_case() -> None:

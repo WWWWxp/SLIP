@@ -14,7 +14,6 @@ from typing import Any
 
 from slip_audio.data.manifest import AudioItem, write_manifest
 
-
 LIBRISPEECH_DATASET_ID = "AudioLLMs/librispeech_test_clean"
 LIBRISPEECH_DATASET_REVISION = "80ac8624e83d495d4bb9313dbb311b57ea13b4da"
 LIBRISPEECH_NUM_ROWS = 2617

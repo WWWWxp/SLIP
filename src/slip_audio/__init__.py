@@ -5,12 +5,12 @@ from slip_audio.settings import SLIP_SETTINGS, SlipSettings
 from slip_audio.types import AudioBatch, LatentBatch, VAEInfo
 
 __all__ = [
+    "SLIP_SETTINGS",
     "AudioBatch",
     "EvaluationResult",
     "LatentBatch",
-    "SLIP_SETTINGS",
-    "SlipSettings",
     "SlipEvaluator",
+    "SlipSettings",
     "VAEInfo",
     "evaluate",
 ]

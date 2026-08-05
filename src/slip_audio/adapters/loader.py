@@ -26,7 +26,7 @@ def load_mapping(path: str | Path | None) -> dict[str, Any]:
     if payload is None:
         return {}
     if not isinstance(payload, dict):
-        raise ValueError(f"Configuration must contain a mapping: {source}")
+        raise TypeError(f"Configuration must contain a mapping: {source}")
     return payload
 
 
