@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slip-audio"
+version = "0.1.0.dev0"
+description = "SLIP: Speech Latent Interpolation Probe for continuous speech VAEs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.23",
+  "PyYAML>=6.0",
+  "scipy>=1.10",
+  "torch>=2.1",
+  "torchaudio>=2.1",
+  "tqdm>=4.65",
+  "transformers>=4.38",
+]
+
+[project.optional-dependencies]
+datasets = [
+  "huggingface-hub>=0.23",
+  "pyarrow>=14.0",
+  "soundfile>=0.12",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+slip = "slip_audio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

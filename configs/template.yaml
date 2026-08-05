@@ -1,0 +1,13 @@
+adapter:
+  target: examples/adapter_template.py:MyVAEAdapter
+  kwargs:
+    checkpoint_path: checkpoints/vae.pt
+
+dataset:
+  manifest: data/librispeech-pc-v1/manifest.jsonl
+
+run:
+  output_dir: runs/my_vae
+
+runtime:
+  device: cuda:0

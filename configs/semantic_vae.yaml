@@ -1,0 +1,14 @@
+adapter:
+  target: examples/semantic_vae.py:SemanticVAEAdapter
+  kwargs:
+    checkpoint_dir: checkpoints/Semantic-VAE/semantic_vae_1000k
+    version: semantic-vae-1000k
+
+dataset:
+  manifest: data/librispeech-pc-v1/manifest.jsonl
+
+run:
+  output_dir: runs/semantic_vae/librispeech-pc-v1
+
+runtime:
+  device: cuda:0
