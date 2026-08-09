@@ -12,22 +12,22 @@ rate of the encoder.
 
 | VAE | Frame rate (Hz) | Latent dim | SeedTTS-Eval | LibriSpeech-PC |
 | --- | ---: | ---: | ---: | ---: |
-| [DAC](https://github.com/facebookresearch/dacvae/tree/main/dacvae) | 25 | 128 | 0.9569 | 1.0049 |
-| [LongCat Wav-VAE](https://github.com/meituan-longcat/LongCat-AudioDiT) | 12 | 64 | 0.8613 | 1.0146 |
-| [MingTok-Audio](https://github.com/inclusionAI/Ming-UniAudio) | 50 | 64 | 0.5758 | 0.5641 |
+| [Semantic-VAE (dim 16)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 16 | **0.2025** | **0.1778** |
+| [KVAE-Audio](https://github.com/kandinskylab/kvae-audio) | 50 | 64 | 0.2066 | 0.2428 |
 | [Semantic-VAE (1000k)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.2231 | 0.1911 |
 | [Semantic-VAE (600k)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.2247 | 0.1926 |
-| [Semantic-VAE (dim 16)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 16 | **0.2025** | **0.1778** |
-| [Semantic-VAE (dim 64)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.6803 | 0.7222 |
-| [Stable Audio Open VAE](https://github.com/Stability-AI/stable-audio-tools) | 21 | 64 | 0.7796 | 0.9137 |
-| [VoxCPM AudioVAE](https://github.com/OpenBMB/VoxCPM) | 25 | 64 | 0.7023 | 0.9020 |
-| [KVAE-Audio](https://github.com/kandinskylab/kvae-audio) | 50 | 64 | 0.2066 | 0.2428 |
 | [MMAudio-16k](https://github.com/hkchengrex/MMAudio) | 31.25 | 20 | 0.4800 | 0.5842 |
 | [LTX-2 Audio](https://github.com/Lightricks/LTX-2) | 25 | 128 | 0.4835 | 0.4644 |
 | [Ming-Omni 12.5Hz](https://github.com/inclusionAI/Ming-omni-tts) | 12.5 | 64 | 0.4912 | 0.8372 |
+| [MingTok-Audio](https://github.com/inclusionAI/Ming-UniAudio) | 50 | 64 | 0.5758 | 0.5641 |
+| [Semantic-VAE (dim 64)](https://github.com/ZhikangNiu/Semantic-VAE) | 40 | 64 | 0.6803 | 0.7222 |
+| [VoxCPM AudioVAE](https://github.com/OpenBMB/VoxCPM) | 25 | 64 | 0.7023 | 0.9020 |
 | [AudioLDM2](https://github.com/haoheliu/AudioLDM2) | 25 | 128 | 0.7103 | 0.8175 |
+| [Stable Audio Open VAE](https://github.com/Stability-AI/stable-audio-tools) | 21 | 64 | 0.7796 | 0.9137 |
 | [OmniVAE](https://github.com/OpenMOSS/OmniVAE) | 50 | 128 | 0.7902 | 0.7891 |
+| [LongCat Wav-VAE](https://github.com/meituan-longcat/LongCat-AudioDiT) | 12 | 64 | 0.8613 | 1.0146 |
 | [HunyuanVideo-Foley](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley) | 50 | 128 | 0.9315 | 0.9386 |
+| [DAC](https://github.com/facebookresearch/dacvae/tree/main/dacvae) | 25 | 128 | 0.9569 | 1.0049 |
 | [SAME-L](https://github.com/Stability-AI/stable-audio-3) | 10.77 | 256 | 1.0894 | 1.2404 |
 | [SAME-S](https://github.com/Stability-AI/stable-audio-3) | 10.77 | 256 | 1.5220 | 1.7352 |
 | [AudioLDM](https://github.com/haoheliu/AudioLDM) | 25 | 128 | 1.8676 | 2.2150 |
