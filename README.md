@@ -6,9 +6,7 @@ is a Fréchet distance; lower is better.
 
 ## Leaderboard
 
-All scores use cross-utterance frame-level top-10 retrieval, trajectory-level Slerp at `alpha=0.5`, and HuBERT Base
-layer 9. Lower is better. Frame rates are measured from a one-second input; rounding can differ from the theoretical
-rate of the encoder.
+All models are evaluated with the same SLIP protocol. Lower is better.
 
 | VAE | Frame rate (Hz) | Latent dim | SeedTTS-Eval | LibriSpeech-PC |
 | --- | ---: | ---: | ---: | ---: |
