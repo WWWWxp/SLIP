@@ -1,8 +1,10 @@
-# SLIP
+# SLIP: A Training-Free Probe of Speech VAE Latent Spaces for Downstream Intelligibility
 
-SLIP evaluates the local smoothness of continuous speech-VAE latent spaces. It perturbs latent frames toward nearby
-frames from other utterances, decodes the perturbed latents, and compares the result with real speech. The final score
-is a Fréchet distance; lower is better.
+
+SLIP (Speech Latent Interpolation Probe) is a training-free metric for ranking continuous speech VAEs before downstream
+generator training. It interpolates each latent frame toward a nearby frame from another utterance, decodes the
+perturbed latents, and computes a Fréchet distance between the decoded and reference speech in a frozen speech
+feature space. Lower scores indicate closer feature distributions.
 
 ## Leaderboard
 
