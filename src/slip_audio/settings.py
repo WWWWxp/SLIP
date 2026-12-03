@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
+from slip_audio.core.interpolation import Interpolation
+
 
 @dataclass(frozen=True)
 class SlipSettings:
@@ -16,9 +18,14 @@ class SlipSettings:
     feature_revision: str = "cbd73bd518689ab98a9370c74165f4875ccd97d5"
     feature_layer: int = 9
     frechet_eps: float = 1e-6
+    interpolation: Interpolation = "trajectory"
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        settings = asdict(self)
+        if self.interpolation == "trajectory":
+            # Existing trajectory-mode run locks omitted this field.
+            settings.pop("interpolation")
+        return settings
 
 
 SLIP_SETTINGS = SlipSettings()

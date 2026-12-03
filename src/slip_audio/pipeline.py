@@ -17,7 +17,7 @@ from slip_audio.core.interpolation import slerp
 from slip_audio.core.neighbors import sample_topk_frame_neighbors
 from slip_audio.data.manifest import AudioItem, artifact_name, load_manifest, manifest_fingerprint
 from slip_audio.features import HubertFeatureExtractor
-from slip_audio.settings import SLIP_SETTINGS
+from slip_audio.settings import SLIP_SETTINGS, SlipSettings
 from slip_audio.types import AudioBatch, LatentBatch, VAEAdapter
 
 
@@ -72,11 +72,12 @@ class SlipEvaluator:
         local_files_only: bool = False,
         offload_vae_during_search: bool = True,
         feature_extractor: Any | None = None,
+        settings: SlipSettings = SLIP_SETTINGS,
     ) -> None:
         self.adapter = adapter
         self.items = load_manifest(manifest) if not isinstance(manifest, list) else list(manifest)
         self.output_dir = Path(output_dir).expanduser().resolve()
-        self.settings = SLIP_SETTINGS
+        self.settings = settings
         self.device = str(device)
         self.encode_batch_size = int(encode_batch_size)
         self.feature_batch_size = int(feature_batch_size)
@@ -229,6 +230,7 @@ class SlipEvaluator:
                     source.to(self.device),
                     neighbor.to(self.device),
                     alpha=self.settings.alpha,
+                    mode=self.settings.interpolation,
                 ).cpu()
                 target.parent.mkdir(parents=True, exist_ok=True)
                 torch.save(

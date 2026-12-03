@@ -6,7 +6,8 @@ is a Fréchet distance; lower is better.
 
 ## Leaderboard
 
-All models are evaluated with the same SLIP protocol. Lower is better.
+The leaderboard reports the public benchmark scores. The paper reports framewise Slerp scores for its own set of
+eleven candidates. Lower is better.
 
 | VAE | Frame rate (Hz) | Latent dim | SeedTTS-Eval | LibriSpeech-PC test-clean |
 | --- | ---: | ---: | ---: | ---: |
@@ -65,7 +66,8 @@ slip datasets download-librispeech-pc \
 
 ## Evaluation
 
-Connect a VAE through an adapter, point a YAML config to the adapter and dataset manifest, then run:
+Connect a VAE through an adapter, point a YAML config to the adapter and dataset manifest, then run. By default,
+the CLI uses the paper settings: framewise Slerp and sampling seed `1234`.
 
 ```bash
 slip check-adapter configs/my_vae.yaml
@@ -74,13 +76,13 @@ slip report runs/my_vae
 ```
 
 See [`examples/README.md`](examples/README.md) for the adapter template, config fields, and a complete Semantic-VAE
-example. Interrupted evaluations can be resumed by running the same command again.
+example. Interrupted framewise evaluations can be resumed by running the same command again. To resume a run
+created by the earlier trajectory-level CLI, use `slip evaluate configs/my_vae.yaml --interpolation trajectory --seed 1234`.
 
 ## Metric
 
-SLIP uses exact cross-utterance cosine top-10 retrieval, deterministic neighbor sampling, trajectory-level Slerp at
-`alpha=0.5`, and HuBERT Base layer 9 features. The fixed settings are listed in
-[`docs/slip.md`](docs/slip.md).
+The paper uses framewise Slerp with sampling seed `1234`. See [`docs/slip.md`](docs/slip.md) for the run setup
+and the trajectory-level mode used by the earlier CLI.
 
 <!--
 ## Acknowledgements

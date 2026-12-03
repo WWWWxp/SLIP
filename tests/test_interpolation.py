@@ -20,3 +20,12 @@ def test_slerp_handles_parallel_vectors() -> None:
     source = torch.ones(1, 2, 3)
     actual = slerp(source, source * 2, alpha=0.25)
     torch.testing.assert_close(actual, source * 1.25)
+
+
+def test_framewise_slerp_uses_distinct_angles_and_original_norms() -> None:
+    source = torch.tensor([[[2.0, 1.0, 0.0], [0.0, 0.0, 0.0]]])
+    neighbor = torch.tensor([[[0.0, 2.0, 4.0], [3.0, 0.0, 2.0]]])
+    actual = slerp(source, neighbor, alpha=0.5, mode="framewise")
+    root_two = 2**0.5
+    expected = torch.tensor([[[2 / root_two, 1.5, 2.0], [3 / root_two, 0.0, 1.0]]])
+    torch.testing.assert_close(actual, expected)

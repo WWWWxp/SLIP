@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 import torch
 import torch.nn.functional as F
 
+from slip_audio import cli
 from slip_audio.audio import load_audio, save_audio
 from slip_audio.data.manifest import AudioItem, write_manifest
 from slip_audio.pipeline import SlipEvaluator
@@ -60,7 +63,7 @@ class ToyFeatureExtractor:
         return np.asarray(rows, dtype=np.float64)
 
 
-def test_pipeline_runs_and_resumes_without_loading_hubert(tmp_path: Path) -> None:
+def make_test_manifest(tmp_path: Path) -> Path:
     audio_dir = tmp_path / "audio"
     audio_dir.mkdir()
     items = []
@@ -70,7 +73,11 @@ def test_pipeline_runs_and_resumes_without_loading_hubert(tmp_path: Path) -> Non
         path = audio_dir / f"item{index}.wav"
         save_audio(path, waveform, 16000)
         items.append(AudioItem(id=f"item{index}", audio_path=path, split="test"))
-    manifest = write_manifest(items, tmp_path / "manifest.jsonl")
+    return write_manifest(items, tmp_path / "manifest.jsonl")
+
+
+def test_pipeline_runs_and_resumes_without_loading_hubert(tmp_path: Path) -> None:
+    manifest = make_test_manifest(tmp_path)
     output = tmp_path / "run"
     evaluator = SlipEvaluator(
         adapter=ToyAdapter(),
@@ -86,5 +93,30 @@ def test_pipeline_runs_and_resumes_without_loading_hubert(tmp_path: Path) -> Non
     assert np.isfinite(first.score)
     assert first.score == second.score
     assert first.num_items == 4
-    assert (output / "metrics.json").exists()
+    metrics = json.loads((output / "metrics.json").read_text(encoding="utf-8"))
+    assert "interpolation" not in metrics["configuration"]
     assert len(list((output / "decoded" / "test").glob("*.wav"))) == 4
+
+
+def test_cli_framewise_protocol_is_resumable_and_keeps_its_own_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = make_test_manifest(tmp_path)
+    output = tmp_path / "run"
+    config = {"runtime": {"device": "cpu", "encode_batch_size": 2, "neighbor_chunk_size": 8}}
+    monkeypatch.setattr(cli, "_run_inputs", lambda _: (config, ToyAdapter(), manifest, str(output)))
+    monkeypatch.setattr(
+        cli, "SlipEvaluator", lambda **kwargs: SlipEvaluator(**kwargs, feature_extractor=ToyFeatureExtractor())
+    )
+    args = ["evaluate", "toy.yaml"]
+    cli.main(args)
+
+    metrics_path = output / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    assert metrics["configuration"]["interpolation"] == "framewise"
+    assert metrics["configuration"]["seed"] == 1234
+    assert np.isfinite(metrics["slip"])
+    cli.main(args)
+    assert json.loads(metrics_path.read_text(encoding="utf-8")) == metrics
+    with pytest.raises(RuntimeError, match="Use a new output directory"):
+        cli.main([*args, "--interpolation", "trajectory", "--seed", "1234"])

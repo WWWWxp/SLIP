@@ -12,6 +12,7 @@ from slip_audio.audio import load_audio, pad_waveforms
 from slip_audio.data.manifest import load_manifest
 from slip_audio.data.registry import download_librispeech, prepare_seedtts
 from slip_audio.pipeline import SlipEvaluator
+from slip_audio.settings import SLIP_SETTINGS, SlipSettings
 from slip_audio.types import AudioBatch
 
 
@@ -96,6 +97,7 @@ def command_evaluate(args: argparse.Namespace) -> None:
         neighbor_chunk_size=int(runtime.get("neighbor_chunk_size", 256)),
         local_files_only=bool(runtime.get("local_files_only", False)),
         offload_vae_during_search=bool(runtime.get("offload_vae_during_search", True)),
+        settings=SlipSettings(seed=args.seed, interpolation=args.interpolation),
     ).run()
     print(f"SLIP={result.score:.8f}")
     print(f"Metrics={result.metrics_path}")
@@ -136,6 +138,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     evaluate = commands.add_parser("evaluate", help="Run or resume SLIP")
     evaluate.add_argument("config")
+    evaluate.add_argument(
+        "--interpolation",
+        choices=("framewise", "trajectory"),
+        default="framewise",
+        help="Slerp angle scope (default: %(default)s). Use trajectory to resume older benchmark runs.",
+    )
+    evaluate.add_argument(
+        "--seed",
+        type=int,
+        default=SLIP_SETTINGS.seed,
+        help="Base neighbor-sampling seed (default: %(default)s).",
+    )
     evaluate.set_defaults(func=command_evaluate)
 
     report = commands.add_parser("report", help="Print a completed result")
